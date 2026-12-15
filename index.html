@@ -286,6 +286,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
+/* pantalla de carga */
+#intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;cursor:pointer}
+#intro .bg{position:absolute;inset:0;background:var(--teal)}
+#intro .blob{position:absolute;width:min(62vw,300px);aspect-ratio:1;fill:var(--mint);will-change:transform}
+#intro .frog{position:fixed;fill:var(--teal);overflow:visible;will-change:transform}
+#intro .wk,#intro .spk{opacity:0;transform-box:fill-box;transform-origin:center}
+.no-intro #intro{display:none}
+
 /* header */
 header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
@@ -494,6 +502,17 @@ footer a:hover{color:var(--mustard)}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <div class="bg"></div>
+  <svg class="blob" viewBox="160 160 760 760"><path d="M332.547 248.421C393.683 176.327 496.168 151.127 589.144 185.327L592.111 186.418C680.369 218.882 762.473 266.605 834.356 327.221C907.159 388.614 935.739 485.717 906.32 571.725L901.419 586.051C870.009 677.88 821.12 762.661 757.429 835.886C691.311 911.901 581.046 936.673 483.026 897.353C407.916 867.224 336.429 826.001 272.541 776.317C185.953 708.98 150.108 595.495 185.532 497.072C216.642 410.636 262.971 330.468 322.387 260.402Z"/></svg>
+  <svg class="frog" viewBox="318 288 492 488"><path d="M534.258 340.721L579.782 314.839C583.105 312.951 586.719 311.638 590.458 310.944C592.515 310.56 594.606 310.362 596.708 310.362H597.275C598.009 310.362 598.736 310.397 599.455 310.462C606.774 311.122 613.375 315.068 617.42 321.2C617.833 321.826 618.219 322.474 618.575 323.142L623.807 332.953C628.766 342.253 637.407 348.771 647.393 351.116C650.077 351.746 652.857 352.079 655.687 352.079C659.14 352.079 662.481 351.592 665.646 350.683C665.907 350.609 666.166 350.531 666.424 350.451C666.48 350.433 666.54 350.413 666.596 350.395C667.606 350.074 668.583 349.715 669.542 349.317C670.976 348.72 672.363 348.034 673.696 347.265C684.517 341.018 691.815 329.321 691.815 315.95V306.35C691.815 298.151 685.17 291.506 676.968 291.506H645.264C642.072 291.506 638.903 292.02 635.875 293.029L613.411 300.518C605.756 303.069 597.391 302.395 590.244 298.65L583.076 294.897C578.823 292.67 574.096 291.506 569.297 291.506H541.477C532.506 291.506 525.234 298.778 525.234 307.748V328.475C525.234 333.956 526.957 339.034 529.884 343.206L534.255 340.721H534.258ZM654.481 303.933C648.809 307.3 638.838 316.562 636.498 327.62L626.04 307.921C630.292 305.973 641.935 302.445 654.481 303.933ZM538.439 307.125C542.692 305.177 548.402 302.522 560.947 304.013C556.404 308.61 546.605 316.924 538.439 326.277V307.125Z"/><path d="M799.748 460.958V460.923L708.745 397.229L708.798 425.171L751.151 475.642H692.006L691.816 340.256C683.983 351.857 670.715 359.503 655.693 359.503C639.575 359.503 624.85 350.669 617.263 336.446L612.031 326.635C610.876 324.47 609.287 322.629 607.407 321.198C604.548 319.018 601.011 317.783 597.279 317.783H596.712C592.13 317.783 587.604 318.968 583.608 321.204L577.788 324.509L535.165 348.742L529.071 352.207L523.762 355.563C523.055 355.937 522.384 356.365 521.749 356.837C517.826 359.762 515.308 364.391 515.308 369.611C515.308 370.909 515.465 372.171 515.759 373.379L517.06 379.428L421.763 446.198L400.662 460.982C396.312 463.818 393.438 468.723 393.438 474.306C393.438 479.482 395.911 484.078 399.742 486.979C400.427 487.499 401.158 487.965 401.927 488.369L429.94 504.543C444.298 461.597 478.446 427.71 521.559 413.721C522.568 413.395 523.584 413.077 524.602 412.771L517.684 382.216L517.134 379.514C521.879 378.068 526.728 376.913 531.649 375.963C542.594 373.848 553.899 372.741 565.461 372.741C589.472 372.741 612.363 377.516 633.244 386.165V443.445C613.622 430.902 590.307 423.633 565.289 423.633C560.82 423.633 556.411 423.868 552.061 424.319C544.459 425.112 537.056 426.576 529.918 428.651C527.782 429.333 525.27 430.092 523.771 430.611C485.914 443.778 456.247 474.443 444.461 512.923C440.871 524.64 438.938 537.082 438.938 549.978C438.944 596.773 464.371 637.605 502.154 659.445C518.079 668.647 536.198 674.479 555.535 675.955L517.9 628.851C516.986 629.014 516.047 629.098 515.085 629.098C506.269 629.098 499.122 621.95 499.122 613.134C499.122 604.318 506.269 597.171 515.085 597.171C523.902 597.171 531.049 604.318 531.049 613.134C531.049 615.34 530.604 617.44 529.793 619.349L558.118 654.801V593.091C553.144 590.388 549.765 585.115 549.765 579.057C549.765 570.241 556.913 563.094 565.729 563.094C574.545 563.094 581.692 570.241 581.692 579.057C581.692 585.118 578.316 590.388 573.339 593.091V654.48L601.721 618.286C600.878 616.341 600.409 614.194 600.409 611.937C600.409 603.121 607.556 595.974 616.372 595.974C625.188 595.974 632.336 603.121 632.336 611.937C632.336 620.754 625.188 627.901 616.372 627.901C615.463 627.901 614.57 627.824 613.703 627.678L575.902 675.883C640.703 670.491 691.617 616.193 691.629 550.002L798.415 488.399C803.51 485.75 806.99 480.426 806.99 474.288C806.99 468.7 804.107 463.788 799.748 460.953Z"/><path d="M338.2 550.181C329.383 550.181 322.236 557.328 322.236 566.144C322.236 569.808 323.471 573.182 325.547 575.875L391.515 672.003L348.165 681.859C347.583 681.196 346.939 680.576 346.235 680C339.393 674.441 329.336 675.48 323.777 682.325C318.218 689.166 319.258 699.221 326.102 704.779C332.944 710.341 343.001 709.299 348.56 702.457C349.982 700.705 350.971 698.743 351.544 696.703L396.397 686.506L357.685 734.153C352.12 733.116 346.172 735.076 342.351 739.78C336.792 746.624 337.831 756.678 344.676 762.237C351.517 767.796 361.575 766.757 367.134 759.912C370.955 755.209 371.659 748.988 369.5 743.753L408.414 695.856L408.043 741.232C406.211 742.203 404.539 743.551 403.15 745.264C397.591 752.106 398.63 762.16 405.475 767.719C412.316 773.277 422.373 772.238 427.932 765.394C433.491 758.552 432.452 748.498 425.607 742.939C424.862 742.333 424.078 741.805 423.267 741.356L423.796 676.906L372.182 584.644L444.591 626.319C430.649 604.23 422.581 578.072 422.572 550.026L338.208 550.178Z"/><path class="wk" d="M654.481 303.933C648.809 307.3 638.838 316.562 636.498 327.62L626.04 307.921C630.292 305.973 641.935 302.445 654.481 303.933Z"/><path class="spk" fill="#ffd754" d="M735 248l9 24 24 9-24 9-9 24-9-24-24-9 24-9z"/></svg>
+</div>
+<script>
+(function(){var d=document.documentElement,skip=false;
+try{skip=sessionStorage.getItem('sm-intro')==='1'}catch(e){}
+if(skip||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate)d.classList.add('no-intro');
+else d.style.overflow='hidden';})();
+</script>
 
 <header>
   <div class="wrap">
@@ -980,6 +999,34 @@ function go(i){sl[si].classList.remove('on');dots.children[si].classList.remove(
 function restart(){clearInterval(timer);timer=setInterval(function(){go((si+1)%sl.length)},6000)}
 dots.children[0].classList.add('on');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)restart();
+
+/* pantalla de carga: telón que se encoge, guiño y salto al logo */
+(function(){
+  var d=document.documentElement,el=$('intro');
+  if(!el||d.classList.contains('no-intro'))return;
+  try{sessionStorage.setItem('sm-intro','1')}catch(e){}
+  var bg=el.querySelector('.bg'),blob=el.querySelector('.blob'),fr=el.querySelector('.frog'),wk=el.querySelector('.wk'),spk=el.querySelector('.spk');
+  var bs=blob.getBoundingClientRect().width,fs=bs*0.5;
+  fr.style.width=fs+'px';fr.style.height=fs*488/492+'px';
+  fr.style.left=(innerWidth-fs)/2+'px';fr.style.top=(innerHeight-fs*488/492)/2+'px';
+  var done=false,anims=[];
+  function A(n,k,o){var a=n.animate(k,Object.assign({fill:'both'},o));anims.push(a);return a}
+  function finish(){if(done)return;done=true;anims.forEach(function(a){a.cancel()});el.remove();d.style.overflow=''}
+  var big=Math.hypot(innerWidth,innerHeight)/bs*1.6;
+  A(blob,[{transform:'scale('+big+')'},{transform:'scale(1)'}],{duration:950,easing:'cubic-bezier(.2,.8,.2,1)'});
+  A(fr,[{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1)'}],{duration:450,delay:550,easing:'ease-out'});
+  A(wk,[{opacity:0},{opacity:1,offset:.35},{opacity:1,offset:.65},{opacity:0}],{duration:420,delay:1150});
+  A(spk,[{opacity:0,transform:'scale(.2) rotate(0)'},{opacity:1,transform:'scale(1.15) rotate(45deg)',offset:.5},{opacity:0,transform:'scale(.6) rotate(90deg)'}],{duration:600,delay:1200});
+  A(blob,[{transform:'scale(1)',opacity:1},{transform:'scale(.2)',opacity:0}],{duration:320,delay:1650,easing:'ease-in',fill:'forwards'});
+  A(bg,[{opacity:1},{opacity:0}],{duration:420,delay:1700,fill:'forwards'});
+  var logo=document.querySelector('.logo img').getBoundingClientRect(),r=fr.getBoundingClientRect();
+  var th=logo.height,sc=th/r.height,dx=logo.left-r.left,dy=logo.top-r.top;
+  fr.style.transformOrigin='0 0';
+  var j=A(fr,[{transform:'translate(0,0) scale(1)'},{transform:'translate('+(dx*0.55)+'px,'+(dy*0.55-40)+'px) scale('+((1+sc)/2)+')',offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')'}],{duration:620,delay:1720,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+  j.onfinish=function(){A(el,[{opacity:1},{opacity:0}],{duration:160}).onfinish=finish};
+  el.addEventListener('click',finish);
+  setTimeout(finish,3200);
+})();
 
 render();
 })();
