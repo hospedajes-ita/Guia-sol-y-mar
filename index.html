@@ -426,6 +426,24 @@ h2.t{font-size:clamp(28px,3.6vw,42px);line-height:1.08;margin:0 0 10px;font-weig
 .cdots span{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .25s}
 .cdots span.on{background:#fff;width:18px}
 
+/* opiniones */
+.score{display:flex;align-items:center;gap:10px;margin:4px 0 0;font-size:15px}
+.score b{font-size:28px;color:var(--teal)}
+.score .st{color:var(--mustard);font-size:20px;letter-spacing:2px;text-shadow:0 0 1px #c9a000}
+.rnav{display:flex;gap:10px}
+.cv2{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--teal);background:#fff;color:var(--teal);display:grid;place-items:center}
+.cv2:disabled{opacity:.3;cursor:default}
+.rtrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none}
+.rtrack::-webkit-scrollbar{display:none}
+.rev{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;margin:0;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:26px 24px 22px;display:flex;flex-direction:column;gap:18px;position:relative}
+.rev:before{content:"“";font-size:64px;line-height:.6;color:var(--pumpkin);font-weight:700;height:22px}
+.rev blockquote{margin:0;font-size:16px;line-height:1.55;flex:1}
+.rev figcaption{display:flex;align-items:center;gap:12px;font-size:13px;opacity:.95}
+.rev figcaption b{display:block;font-size:15px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.rall{margin-top:14px}
+@media (max-width:860px){.rev{flex-basis:86%}.rnav{display:none}}
+
 /* pasos */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px;counter-reset:s}
 .steps li{list-style:none;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
@@ -484,7 +502,7 @@ footer a:hover{color:var(--mustard)}
       <a href="#estancias">Estancias</a>
       <a href="#sedes">Ubicación</a>
       <a href="#reserva">Reserva</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#opiniones">Opiniones</a>
       <a href="/guia/">Guía del huésped</a>
     </nav>
     <a class="btn" id="contact" href="https://wa.me/573174700644" target="_blank" rel="noopener">Contactar</a>
@@ -637,6 +655,34 @@ footer a:hover{color:var(--mustard)}
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="revs" id="opiniones">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Opiniones</p>
+        <h2 class="t">Lo que dicen nuestros huéspedes</h2>
+        <p class="score"><span class="st" aria-hidden="true">★</span><b>4,6</b><span>de 5 · 45 opiniones en Google</span></p>
+      </div>
+      <div class="rnav">
+        <button class="cv2" id="rv-p" aria-label="Opiniones anteriores"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="cv2" id="rv-n" aria-label="Más opiniones"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="rtrack" id="rtrack">
+        <figure class="rev"><blockquote>Un lugar recomendado, cerca al aeropuerto y al centro donde ocurre todo. La decoracion es muy bonita y nos trataron muy bien! Es una joya en San Andrés</blockquote><figcaption><span class="av">J</span><span><b>Juan Camilo M.</b>Opinión en Google</span></figcaption></figure>
+        <figure class="rev"><blockquote>Excelente lugar es hermoso cómodo muy limpio las personas muy amables, se siente como en casa</blockquote><figcaption><span class="av">L</span><span><b>Luisa G.</b>Opinión en Google</span></figcaption></figure>
+        <figure class="rev"><blockquote>Excelente, muy cerca al aeropuerto, centro y a la playa. Su personal de buena calidez humana, sus instalaciones impecables. Me encantó que tienen muy decorado el sitio y su amor por las plantas que le dan un toque mágico al lugar. ME FUÍ ENCANTADA.</blockquote><figcaption><span class="av">M</span><span><b>Magali C.</b>Opinión en Google</span></figcaption></figure>
+        <figure class="rev"><blockquote>Es un buen lugar, muy agradable, el personal es muy amable, el aseo y las habitaciones con buena limpieza a diario… cuando llegamos eran las 8am y el check-in era a las 3 y muy amablemente nos guardaron las maletas y nos permitieron cambiarnos para que pudiéramos disfrutar de ese día…</blockquote><figcaption><span class="av">L</span><span><b>Leidy P.</b>Opinión en Google</span></figcaption></figure>
+        <figure class="rev"><blockquote>La verdad es un sitio genial muy acogedor excelente área social cocina full amabilidad maravillosa y el personal como la anfitriona encantadoras muchas gracias y espero volver a hospedarme allá</blockquote><figcaption><span class="av">C</span><span><b>Charles L.</b>Opinión en Google</span></figcaption></figure>
+        <figure class="rev"><blockquote>Hola! Estuve desde abril 03 al 06 de 2025, recomendado lugar. Habitaciones cómodas, baño excelente, la atención de los encargados muy buena. Volvería. Y muy cerca al aeropuerto y a playas aptas para bañarse. Recomiendo.</blockquote><figcaption><span class="av">L</span><span><b>Luis Fernando M.</b>Opinión en Google</span></figcaption></figure>
+        <figure class="rev"><blockquote>Muy lindo lugar son muy amables y el lugar es muy acogedor. Si volviera a ir me hospedaria en el mismo lugar esta cerca del centro de la cuidad.</blockquote><figcaption><span class="av">A</span><span><b>Adriana O.</b>Opinión en Google</span></figcaption></figure>
+        <figure class="rev"><blockquote>Excelente relación. Calidad precio. El área de la piscina es muy agradable. Muy amables</blockquote><figcaption><span class="av">C</span><span><b>Camilo D.</b>Opinión en Google</span></figcaption></figure>
+        <figure class="rev"><blockquote>Muy contentos con las instalaciones y la amabilidad de sus trabajadores.</blockquote><figcaption><span class="av">V</span><span><b>Viviana M.</b>Opinión en Google</span></figcaption></figure>
+    </div>
+    <a class="btn ghost rall" href="https://share.google/zY7IIBfIhkF6Cquz4" target="_blank" rel="noopener">Ver todas las opiniones en Google</a>
   </div>
 </section>
 
@@ -894,6 +940,11 @@ $('search').addEventListener('submit',function(e){
 });
 
 /* tira de zonas comunes */
+/* opiniones */
+(function(){var t=$('rtrack'),p=$('rv-p'),n=$('rv-n');
+ function st(){p.disabled=t.scrollLeft<5;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-5}
+ function step(d){var c=t.querySelector('.rev');t.scrollBy({left:d*(c.offsetWidth+20),behavior:'smooth'})}
+ p.onclick=function(){step(-1)};n.onclick=function(){step(1)};t.addEventListener('scroll',st,{passive:true});st();})();
 ['sarie','commodore'].forEach(function(k){$('strip-'+k).innerHTML=PH[k].map(function(p,i){return '<button data-g="'+k+'" data-i="'+i+'" aria-label="Foto '+(i+1)+'"><img src="img/s/'+p+'.jpg" alt="" loading="lazy"></button>'}).join('')});
 /* carrusel de cada sede: instalaciones y mapa */
 [].forEach.call(document.querySelectorAll('.car'),function(c){
