@@ -426,7 +426,7 @@ footer a:hover{color:var(--mustard)}
 if(/^#(llegada|estadia)/.test(location.hash))location.replace('/guia/'+location.hash);
 (function(){
 var WA='573174700644';
-var PH={"doble":["sarie-doble-1","sarie-doble-2","sarie-doble-3","sarie-doble-4"],"triple":["triple-triple-3","triple-triple-6","triple-triple-1","triple-triple-2","triple-triple-5","triple-triple-4"],"cuadruple":["sarie-cuadruple-1","sarie-cuadruple-2","sarie-cuadruple-3","sarie-cuadruple-4","sarie-cuadruple-5","sarie-cuadruple-6"],"estudio":["sarie-estudio-2","sarie-estudio-4","sarie-estudio-3","sarie-estudio-1","sarie-estudio-5","sarie-estudio-6","sarie-estudio-8"],"apto1":["apto-apto-1hab-3","apto-apto-1hab-2","apto-apto-1hab-4","apto-apto-1hab-5","apto-apto-1hab-1","apto-apto-1hab-7","apto-apto-1hab-6"],"apto2":["apto2-apto-2hab-9","apto2-apto-2hab-7","apto2-apto-2hab-5","apto2-apto-2hab-4","apto2-apto-2hab-2","apto2-apto-2hab-3","apto2-apto-2hab-6","apto2-apto-2hab-8","apto2-apto-2hab-1"],"commodore":["centro-sala","centro-balcon","centro-piscina-terraza","centro-cocina","centro-comedor","centro-habitacion-doble","centro-habitacion-camas","centro-habitacion-camarote","centro-bano","centro-piscina"],"sarie":["comunes-piscina-4","comunes-piscina-5","comunes-patio-1","comunes-bar-1","comunes-sala-1","comunes-terraza-2","comunes-piscina-3","comunes-piscina-2","comunes-piscina-1","comunes-terraza-1"]};
+var PH={"doble":["sarie-doble-1","sarie-doble-2","sarie-doble-3","sarie-doble-4"],"triple":["triple-triple-3","triple-triple-6","triple-triple-1","triple-triple-2","triple-triple-5","triple-triple-4"],"cuadruple":["sarie-cuadruple-1","sarie-cuadruple-2","sarie-cuadruple-3","sarie-cuadruple-4","sarie-cuadruple-5","sarie-cuadruple-6"],"estudio":["sarie-estudio-2","sarie-estudio-4","sarie-estudio-3","sarie-estudio-1","sarie-estudio-5","sarie-estudio-6","sarie-estudio-8"],"apto1":["apto-apto-1hab-2","apto-apto-1hab-3","apto-apto-1hab-terraza","apto-apto-1hab-4","apto-apto-1hab-5","apto-apto-1hab-1","apto-apto-1hab-7","apto-apto-1hab-6"],"apto2":["apto2-apto-2hab-9","apto2-apto-2hab-7","apto2-apto-2hab-5","apto2-apto-2hab-4","apto2-apto-2hab-2","apto2-apto-2hab-3","apto2-apto-2hab-6","apto2-apto-2hab-8","apto2-apto-2hab-1"],"commodore":["centro-sala","centro-balcon","centro-piscina-terraza","centro-cocina","centro-comedor","centro-habitacion-doble","centro-habitacion-camas","centro-habitacion-camarote","centro-bano","centro-piscina"],"sarie":["comunes-piscina-4","comunes-piscina-5","comunes-patio-1","comunes-bar-1","comunes-sala-1","comunes-terraza-2","comunes-piscina-3","comunes-piscina-2","comunes-piscina-1","comunes-terraza-1"]};
 var SEDE={sarie:'Sarie Bay',centro:'Centro'};
 /* Capacidad: min y max de personas. La búsqueda muestra las opciones donde cabe el grupo. */
 var OPT=[
@@ -441,9 +441,9 @@ var OPT=[
   feat:[['bed','Cama doble + cama supletoria doble'],['pot','Cocineta privada']]},
  {id:'apto1',sede:'sarie',tipo:'apartamento',art:'el',nombre:'Apartamento de una habitación con camas adicionales',min:4,max:6,
   tl:'Ideal para grupos y familias',
-  feat:[['bed','Habitación con cama tarima doble (dos camas)'],['sofa','Sala con dos camas sencillas'],['pot','Cocina privada y dotada']]},
+  feat:[['bed','Habitación con cama tarima doble (dos camas)'],['sofa','Sala con dos camas sencillas'],['pot','Cocina privada y dotada'],['leaf','Terraza']]},
  {id:'apto2',sede:'sarie',tipo:'apartamento',art:'el',nombre:'Apartamento de dos habitaciones',min:4,max:6,cap:'De 4 a 6 personas',
-  feat:[['home','2 habitaciones · 2 baños · sala'],['bed','Cama doble · cama sencilla + supletoria sencilla · sofá cama doble'],['pot','Cocina privada y dotada']]},
+  feat:[['home','2 habitaciones · 2 baños · sala · balcón'],['bed','Cama doble · cama sencilla + supletoria sencilla · sofá cama doble'],['pot','Cocina privada y dotada']]},
  {id:'commodore',sede:'centro',tipo:'apartamento',art:'el',nombre:'Apartamento de 3 habitaciones · Commodore',min:5,max:14,cap:'De 5 a 14 personas',
   tl:'Espacioso y a 20 m de la playa',
   feat:[['home','3 habitaciones · 2 baños · sala comedor · balcón'],['bed','Hab. 1: 2 camas dobles + 2 supletorias dobles · Hab. 2: cama doble + supletoria doble · Hab. 3: camarote doble + cama sencilla'],['pot','Cocina privada y dotada']]}
@@ -452,6 +452,7 @@ var ICON={
  bed:'<path d="M3 18V7M21 18v-5a3 3 0 0 0-3-3h-7v6M3 15h18M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
  pot:'<path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 10h2M20 10h2M9 6c0-1 1-1 1-2M13 6c0-1 1-1 1-2"/>',
  sofa:'<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2zM5 18v2M19 18v2"/>',
+ leaf:'<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15zM5 19l8-8"/>',
  home:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',
  user:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/>',
  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
