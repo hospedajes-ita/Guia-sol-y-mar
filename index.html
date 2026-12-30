@@ -380,13 +380,26 @@ h2.t{font-size:clamp(28px,3.6vw,42px);line-height:1.08;margin:0 0 10px;font-weig
 .card{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(0,64,63,.08);display:flex;flex-direction:column;position:relative}
 .card.best{box-shadow:0 0 0 2.5px var(--pumpkin),0 14px 34px rgba(255,110,20,.18)}
 .ph{position:relative;border:0;padding:0;display:block;width:100%;aspect-ratio:4/3;background:var(--mint);overflow:hidden}
+.ch{padding:24px 24px 16px;min-height:112px}
+.ch h3{margin:0;font-size:22px;line-height:1.15}
+.ch .tl{margin:6px 0 0;font-size:15px;opacity:.7}
+.gal{position:relative;margin:0 16px;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--mint)}
+.gtrack{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gtrack::-webkit-scrollbar{display:none}
+.gs{flex:0 0 100%;height:100%;border:0;padding:0;scroll-snap-align:start;background:var(--mint);cursor:zoom-in}
+.gs img{width:100%;height:100%;object-fit:cover}
+.gdots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;background:rgba(0,64,63,.5);padding:5px 8px;border-radius:999px}
+.gdots span{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .25s}
+.gdots span.on{background:#fff;width:16px}
+@media (max-width:860px){.ch{min-height:0}}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .card:hover .ph img{transform:scale(1.04)}
 .tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--teal);font-size:12px;font-weight:700;border-radius:999px;padding:6px 11px;display:flex;align-items:center;gap:5px}
 .tag svg{width:14px;height:14px}
 .cnt{position:absolute;bottom:12px;right:12px;background:rgba(0,64,63,.78);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:6px 11px;display:flex;align-items:center;gap:6px}
 .cnt svg{width:14px;height:14px}
-.ribbon{position:absolute;top:12px;right:12px;background:var(--pumpkin);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:6px 12px}
+.ribbon{position:absolute;top:12px;right:12px;background:var(--pumpkin);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px}
+.card .bd{padding:18px 24px 24px}
 .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
 .bd h3{margin:0;font-size:21px;line-height:1.18}
 .bd .tl{margin:-6px 0 0;font-size:14px;opacity:.75}
@@ -453,12 +466,14 @@ h2.t{font-size:clamp(28px,3.6vw,42px);line-height:1.08;margin:0 0 10px;font-weig
 @media (max-width:860px){.rev{flex-basis:86%}.rnav{display:none}}
 
 /* pasos */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:26px 0 0;padding:0;counter-reset:s}
+#reserva{padding-top:8px}
+.revs{padding-bottom:56px}
 .steps li{list-style:none;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
 .steps li:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mustard);font-weight:700;font-size:18px;margin-bottom:14px}
 .steps h3{margin:0 0 6px;font-size:19px}
 .steps p{margin:0;font-size:15px;opacity:.8;line-height:1.45}
-.cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cta{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 @media (max-width:860px){.steps{grid-template-columns:1fr;padding:0}}
 
 /* faq */
@@ -782,10 +797,13 @@ var SEDE={sarie:'Sarie Bay',centro:'Centro'};
 /* Capacidad: min y max de personas. La búsqueda muestra las opciones donde cabe el grupo. */
 var OPT=[
  {id:'doble',sede:'sarie',tipo:'habitacion',art:'la',nombre:'Habitación Doble',min:1,max:2,
+  tl:'Ideal para parejas',
   feat:[['bed','Cama doble o dos camas sencillas']]},
  {id:'triple',sede:'sarie',tipo:'habitacion',art:'la',nombre:'Habitación Triple',min:3,max:3,
+  tl:'Ideal para familias pequeñas o amigos',
   feat:[['bed','Cama doble + cama sencilla']]},
  {id:'cuadruple',sede:'sarie',tipo:'habitacion',art:'la',nombre:'Habitación Cuádruple',min:4,max:4,
+  tl:'Ideal para familias',
   feat:[['bed','Cama doble + cama sencilla + cama supletoria']]},
  {id:'estudio',sede:'sarie',tipo:'habitacion',art:'la',nombre:'Habitación Estudio',min:1,max:4,cap:'De 1 a 4 personas',
   tl:'Perfecta para parejas y familias pequeñas',
@@ -794,9 +812,10 @@ var OPT=[
   tl:'Ideal para grupos y familias',
   feat:[['bed','Habitación con cama tarima doble (dos camas)'],['sofa','Sala con dos camas sencillas'],['pot','Cocina privada y dotada'],['leaf','Terraza']]},
  {id:'apto2',sede:'sarie',tipo:'apartamento',art:'el',nombre:'Apartamento de dos habitaciones',min:4,max:6,cap:'De 4 a 6 personas',
+  tl:'Ideal para grupos y familias',
   feat:[['home','2 habitaciones · 2 baños · sala · balcón'],['bed','Cama doble · cama sencilla + supletoria sencilla · sofá cama doble'],['pot','Cocina privada y dotada']]},
  {id:'commodore',sede:'centro',tipo:'apartamento',art:'el',nombre:'Apartamento de 3 habitaciones · Commodore',min:5,max:14,cap:'De 5 a 14 personas',
-  tl:'Espacioso y a 20 m de la playa',
+  tl:'Ideal para grupos grandes y familias',
   feat:[['home','3 habitaciones · 2 baños · sala comedor · balcón'],['bed','Hab. 1: 2 camas dobles + 2 supletorias dobles · Hab. 2: cama doble + supletoria doble · Hab. 3: camarote doble + cama sencilla'],['pot','Cocina privada y dotada']]}
 ];
 var ICON={
@@ -870,16 +889,22 @@ function rank(list,n){
 function card(o,best){
   var ph=PH[o.id],cap=o.cap||('Hasta '+o.max+(o.max==1?' persona':' personas'));
   var h='<article class="card'+(best?' best':'')+'">'+
-   '<button class="ph" data-g="'+o.id+'" data-i="0" aria-label="Ver fotos: '+o.nombre+'">'+
-   '<img src="img/s/'+ph[0]+'.jpg" alt="'+o.nombre+'" loading="lazy">'+
-   '<span class="tag">'+ic('pin')+SEDE[o.sede]+'</span>'+
-   (best?'<span class="ribbon">Mejor opción</span>':'')+
-   '<span class="cnt">'+ic('cam')+ph.length+' fotos</span></button>'+
-   '<div class="bd"><h3>'+o.nombre+'</h3>'+(o.tl?'<p class="tl">'+o.tl+'</p>':'')+
-   '<div class="cap">'+ic('user')+cap+'</div><ul class="feat">';
+   '<div class="ch"><h3>'+o.nombre+'</h3>'+(o.tl?'<p class="tl">'+o.tl+'</p>':'')+'</div>'+
+   '<div class="gal"><div class="gtrack">';
+  ph.forEach(function(p,i){h+='<button class="gs" data-g="'+o.id+'" data-i="'+i+'" aria-label="Ver foto '+(i+1)+' de '+ph.length+': '+o.nombre+'"><img src="img/s/'+p+'.jpg" alt="'+(i?'':o.nombre)+'" loading="lazy"></button>'});
+  h+='</div><span class="tag">'+ic('pin')+SEDE[o.sede]+'</span>'+(best?'<span class="ribbon">Mejor opción</span>':'')+'<div class="gdots">';
+  ph.forEach(function(_,i){h+='<span'+(i?'':' class="on"')+'></span>'});
+  h+='</div></div><div class="bd"><div class="cap">'+ic('user')+cap+'</div><ul class="feat">';
   o.feat.forEach(function(f){h+='<li>'+ic(f[0])+'<span>'+f[1]+'</span></li>'});
   h+='</ul><a class="btn wa" href="'+waUrl(waMsg(o))+'" target="_blank" rel="noopener">'+WAI+'Reservar por WhatsApp</a></div></article>';
   return h;
+}
+function initGal(){
+  [].forEach.call(document.querySelectorAll('#grid .gal'),function(g){
+    var t=g.querySelector('.gtrack'),d=g.querySelectorAll('.gdots span');
+    t.addEventListener('scroll',function(){var k=Math.round(t.scrollLeft/t.clientWidth);[].forEach.call(d,function(x,j){x.classList.toggle('on',j===k)})},{passive:true});
+    [].forEach.call(d,function(x,k){x.onclick=function(e){e.stopPropagation();t.scrollTo({left:k*t.clientWidth,behavior:'smooth'})}});
+  });
 }
 
 function render(){
@@ -930,7 +955,7 @@ function render(){
   }else{
     list.forEach(function(o){h+=card(o,o.id===bestId)});
   }
-  g.innerHTML=h;
+  g.innerHTML=h;initGal();
   var gm=waUrl(generalMsg());
   $('contact').href=gm;$('fab').href=gm;$('cta-wa').href=gm;
 }
